@@ -23,8 +23,13 @@ function draw() {
     ctx.fillRect(x, door.top, 6, door.bottom - door.top);
   }
 
-  ctx.fillStyle = '#d9542b'; // people
   for (const p of people) {
+    const door = nearestDoor(p);
+    if (door.x === 0){
+      ctx.fillStyle = '#2f6fd0';
+    }else{
+      ctx.fillStyle = '#d9542b';
+    }
     ctx.beginPath();
     ctx.arc(p.x, p.y, RADIUS, 0, Math.PI * 2);
     ctx.fill();
