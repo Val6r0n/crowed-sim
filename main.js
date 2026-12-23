@@ -1,4 +1,4 @@
-// Рисование и запуск.
+// Drawing and startup.
 const canvas = document.getElementById('room');
 const ctx = canvas.getContext('2d');
 const statusText = document.getElementById('status');
@@ -17,10 +17,13 @@ function draw() {
   ctx.strokeStyle = '#17302b';
   ctx.strokeRect(0, 0, ROOM.width, ROOM.height);
 
-  ctx.fillStyle = '#2e9e6b'; // дверь
-  ctx.fillRect(ROOM.width - 6, DOOR.top, 6, DOOR.bottom - DOOR.top);
+  ctx.fillStyle = '#2e9e6b'; // doors
+  for (const door of DOORS) {
+    const x = door.x === 0 ? 0 : door.x - 6;
+    ctx.fillRect(x, door.top, 6, door.bottom - door.top);
+  }
 
-  ctx.fillStyle = '#d9542b'; // люди
+  ctx.fillStyle = '#d9542b'; // people
   for (const p of people) {
     ctx.beginPath();
     ctx.arc(p.x, p.y, RADIUS, 0, Math.PI * 2);
@@ -38,7 +41,7 @@ function loop(now) {
   }
 
   draw();
-  statusText.textContent = `Осталось: ${people.length}. Время: ${time.toFixed(1)} с`;
+  statusText.textContent = `Remaining: ${people.length}. Time: ${time.toFixed(1)} s`;
   requestAnimationFrame(loop);
 }
 
